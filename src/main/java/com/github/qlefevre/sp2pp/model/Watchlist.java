@@ -3,6 +3,9 @@ package com.github.qlefevre.sp2pp.model;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Liste de suivi de titres (balise watchlist).
+ */
 public class Watchlist {
     private String name;
     private List<Security> securities = new ArrayList<>();
@@ -30,7 +33,10 @@ public class Watchlist {
         this.securities = securities;
     }
 
+    /** Ajoute le titre s'il n'est pas déjà dans la liste (un même produit peut être détenu sur plusieurs contrats). */
     public void addSecurity(Security security) {
-        this.securities.add(security);
+        if (!this.securities.contains(security)) {
+            this.securities.add(security);
+        }
     }
 }

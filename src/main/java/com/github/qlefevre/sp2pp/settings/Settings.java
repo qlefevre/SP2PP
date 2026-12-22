@@ -1,5 +1,8 @@
 package com.github.qlefevre.sp2pp.settings;
 
+/**
+ * Réglages du fichier (balise settings) : favoris, types d'attributs et configurations des vues.
+ */
 public class Settings {
 
     private Bookmarks bookmarks;

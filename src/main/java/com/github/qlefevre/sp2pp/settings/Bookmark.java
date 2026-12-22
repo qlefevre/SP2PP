@@ -1,5 +1,8 @@
 package com.github.qlefevre.sp2pp.settings;
 
+/**
+ * Favori : lien web paramétré, ouvert depuis un titre. Non utilisé à ce jour.
+ */
 public class Bookmark {
     private String label;
     private String pattern;

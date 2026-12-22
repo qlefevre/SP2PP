@@ -1,8 +1,13 @@
 package com.github.qlefevre.sp2pp.settings;
 
+/**
+ * Une configuration : un filtre de portefeuilles, ou le filtre sélectionné dans une vue.
+ */
 public class Config {
+    /** Identifiant du filtre, ou « TaxonomyView- » suivi de l'identifiant de la taxonomie. */
     private String uuid;
     private String name;
+    /** Identifiants des portefeuilles du filtre séparés par des virgules, ou identifiant du filtre sélectionné. */
     private String data;
 
     public Config() {

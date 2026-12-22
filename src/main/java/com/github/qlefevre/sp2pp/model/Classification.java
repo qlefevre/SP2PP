@@ -9,6 +9,10 @@ import java.util.UUID;
 import java.util.stream.Stream;
 
 
+/**
+ * Catégorie d'une {@link Taxonomy}, qui contient des sous-catégories et des titres affectés. Les poids sont exprimés sur
+ * 10 000 (10 000 = 100 %).
+ */
 public class Classification 
 {
 
@@ -16,6 +20,7 @@ public class Classification
   
     public static class Assignment {
         private InvestmentVehicle investmentVehicle;
+        /** Part du titre affectée à la catégorie, sur 10 000. */
         private int weight;
         private int rank;
         private Map<String, Object> data;

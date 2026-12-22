@@ -5,6 +5,10 @@ import com.thoughtworks.xstream.converters.collections.MapConverter;
 import com.thoughtworks.xstream.io.HierarchicalStreamWriter;
 import com.thoughtworks.xstream.mapper.Mapper;
 
+/**
+ * Entoure les entrées d'une Map d'une balise map, comme l'attend Portfolio Performance
+ * (attributes, puis map, puis entry).
+ */
 public class CustomMapConverter extends MapConverter {
 
     public CustomMapConverter(Mapper mapper) {

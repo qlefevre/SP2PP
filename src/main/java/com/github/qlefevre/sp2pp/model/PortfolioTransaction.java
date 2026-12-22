@@ -2,6 +2,9 @@ package com.github.qlefevre.sp2pp.model;
 
 import java.time.LocalDate;
 
+/**
+ * Opération côté portefeuille : mouvement de parts. L'argent est suivi par {@link AccountTransaction}.
+ */
 public class PortfolioTransaction extends Transaction
 {
     public enum Type

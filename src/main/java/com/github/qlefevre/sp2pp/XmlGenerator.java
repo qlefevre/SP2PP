@@ -1,6 +1,9 @@
 package com.github.qlefevre.sp2pp;
 
-import java.io.FileWriter;
+import java.io.FileOutputStream;
+import java.io.OutputStreamWriter;
+import java.io.Writer;
+import java.nio.charset.StandardCharsets;
 
 import com.github.qlefevre.sp2pp.model.Account;
 import com.github.qlefevre.sp2pp.model.AccountTransaction;
@@ -31,6 +34,10 @@ import com.thoughtworks.xstream.XStream;
 import com.thoughtworks.xstream.io.xml.PrettyPrintWriter;
 import com.thoughtworks.xstream.io.xml.StaxDriver;
 
+/**
+ * Écrit le modèle au format XML de Portfolio Performance avec XStream. Les alias reprennent les noms de balises attendus
+ * par Portfolio Performance : les modifier rendrait le fichier illisible.
+ */
 public class XmlGenerator {
     public static void generateXml(Client client, String outputPath) throws Exception {
         XStream xstream = new XStream(new StaxDriver());
@@ -73,6 +80,7 @@ public class XmlGenerator {
         xstream.addImplicitCollection(AttributeTypes.class, "attributeType");
 
         // Configuration pour les attributs
+        // Ces id servent de référence XML (attribut id) : ils ne doivent pas être écrits une seconde fois en balise
         xstream.omitField(Client.class, "id");
         xstream.omitField(Security.class, "id");
         xstream.omitField(Account.class, "id");
@@ -81,7 +89,8 @@ public class XmlGenerator {
         xstream.useAttributeFor(Price.class,  "t");
         xstream.useAttributeFor(Price.class, "v");
      
-        try (FileWriter writer = new FileWriter(outputPath)) {
+        // UTF-8 explicite : l'encodage par défaut de Windows (cp1252) corromprait les accents
+        try (Writer writer = new OutputStreamWriter(new FileOutputStream(outputPath), StandardCharsets.UTF_8)) {
             writer.write("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n");
             xstream.marshal(client, new PrettyPrintWriter(writer));
         }

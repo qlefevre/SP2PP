@@ -12,6 +12,12 @@ import com.thoughtworks.xstream.io.HierarchicalStreamWriter;
 import com.thoughtworks.xstream.io.path.Path;
 import com.thoughtworks.xstream.mapper.Mapper;
 
+/**
+ * Écrit chaque objet une seule fois avec un identifiant (id), puis le désigne par cet identifiant (reference). C'est
+ * indispensable : portefeuilles, comptes et opérations se référencent mutuellement.
+ * <p>
+ * Portfolio Performance reconnaît ce format à la présence de l'attribut id sur la balise client.
+ */
 public class CustomReferenceByIdMarshaller extends ReferenceByIdMarshaller {
 
     public CustomReferenceByIdMarshaller(HierarchicalStreamWriter writer, ConverterLookup converterLookup,
@@ -21,7 +27,7 @@ public class CustomReferenceByIdMarshaller extends ReferenceByIdMarshaller {
 
     public void convert(Object item, Converter converter) {
          if (item instanceof List || item instanceof Map) {
-            // List, Map, etc... don't bother using references.
+            // Les listes et les maps n'ont pas d'identifiant : elles sont toujours écrites en entier
             converter.marshal(item, writer, this);
         } else {
             super.convert(item, converter);
@@ -29,6 +35,10 @@ public class CustomReferenceByIdMarshaller extends ReferenceByIdMarshaller {
 
     }
 
+    /**
+     * Identifiant écrit dans le XML : ISIN pour un titre, nom du contrat pour un compte, sinon un numéro automatique. Il
+     * doit être unique dans tout le fichier.
+     */
     @Override
     protected Object createReferenceKey(Path currentPath, Object item) {
         if (item instanceof Security) {

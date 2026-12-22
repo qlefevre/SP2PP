@@ -5,6 +5,10 @@ import java.util.List;
 
 import com.github.qlefevre.sp2pp.settings.Settings;
 
+/**
+ * Racine du fichier Portfolio Performance (balise client) : titres, listes de suivi, comptes, portefeuilles, taxonomies et
+ * réglages.
+ */
 public class Client {
     private String id;
     private String version;
@@ -18,6 +22,7 @@ public class Client {
 
     public Client(String id) {
         this.id = id;
+        // Version du format de fichier : Portfolio Performance met à jour les versions antérieures à l'ouverture
         this.version = "68";
         this.baseCurrency = "EUR";
         this.securities = new ArrayList<>();

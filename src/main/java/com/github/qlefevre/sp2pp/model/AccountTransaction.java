@@ -2,6 +2,10 @@ package com.github.qlefevre.sp2pp.model;
 
 import java.time.LocalDate;
 
+/**
+ * Opération côté compte espèces. Un achat ou une vente a toujours sa contrepartie dans le portefeuille, voir
+ * {@link BuySellEntry}.
+ */
 public class AccountTransaction extends Transaction{
 
     public enum Type

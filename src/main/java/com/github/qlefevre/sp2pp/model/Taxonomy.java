@@ -2,6 +2,9 @@ package com.github.qlefevre.sp2pp.model;
 
 import java.util.UUID;
 
+/**
+ * Taxonomie : arbre de catégories servant à répartir les titres selon un critère (assureur, garant, indice...).
+ */
 public class Taxonomy
 {
 

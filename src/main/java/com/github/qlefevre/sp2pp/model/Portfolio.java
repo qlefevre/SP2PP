@@ -6,6 +6,10 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
+/**
+ * Portefeuille de titres (balise portfolio), adossé à un compte espèces de référence. Il y en a un par contrat (courtier +
+ * assureur).
+ */
 public class Portfolio
 {
 

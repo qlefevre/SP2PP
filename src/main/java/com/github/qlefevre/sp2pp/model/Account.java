@@ -6,7 +6,11 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
+/**
+ * Compte espèces (balise account) : reçoit les dépôts et les ventes, paie les achats. Il y en a un par contrat.
+ */
 public class Account {
+    /** Identifiant de référence dans le XML (nom du contrat), écrit en attribut et non en balise. */
     private String id;
     private String name;
     private String currencyCode;

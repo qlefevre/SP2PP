@@ -2,15 +2,21 @@ package com.github.qlefevre.sp2pp.model;
 
 import java.time.LocalDate;
 
+/**
+ * Données communes aux opérations de compte et de portefeuille.
+ */
 public abstract class Transaction
 {
 
     private LocalDate date;
     private String currencyCode;
+    /** Montant en centimes, toujours positif : le sens est donné par le type d'opération. */
     private long amount;
 
     private Security security;
+    /** Lien vers la contrepartie ; null pour un dépôt. */
     private CrossEntry crossEntry;
+    /** Nombre de parts x 10^8 ; 0 pour une opération de compte. */
     private long shares;
     private String note;
     private String source;

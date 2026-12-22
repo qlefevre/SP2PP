@@ -3,6 +3,9 @@ package com.github.qlefevre.sp2pp.settings;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Liste de configurations (balise configurations).
+ */
 public class Configurations {
     private List<Config> config = new ArrayList<>();
 

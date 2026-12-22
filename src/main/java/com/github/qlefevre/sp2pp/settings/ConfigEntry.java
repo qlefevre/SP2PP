@@ -1,5 +1,9 @@
 package com.github.qlefevre.sp2pp.settings;
 
+/**
+ * Entrée de {@link ConfigurationSets} : une clé et ses configurations. Clés utilisées : « client-filter-definitions »
+ * (filtres de portefeuilles) et « client-filter-selection » (filtre choisi dans chaque vue).
+ */
 public class ConfigEntry {
     private String string;
     private ConfigSet configSet;

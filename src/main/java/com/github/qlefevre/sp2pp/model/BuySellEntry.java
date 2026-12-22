@@ -1,6 +1,10 @@
 package com.github.qlefevre.sp2pp.model;
 
 
+/**
+ * Relie les deux écritures d'un achat ou d'une vente : celle du portefeuille (parts) et celle du compte (argent). Le
+ * constructeur renseigne ce lien dans les deux écritures.
+ */
 public class BuySellEntry implements CrossEntry
 {
     private Portfolio portfolio;

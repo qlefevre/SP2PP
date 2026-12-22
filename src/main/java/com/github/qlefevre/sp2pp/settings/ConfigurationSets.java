@@ -3,6 +3,9 @@ package com.github.qlefevre.sp2pp.settings;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Ensemble des configurations de vues (balise configurationSets), rangées par clé, voir {@link ConfigEntry}.
+ */
 public class ConfigurationSets {
 
     private List<ConfigEntry> entry = new ArrayList<>();

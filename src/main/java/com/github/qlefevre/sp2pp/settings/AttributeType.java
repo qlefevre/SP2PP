@@ -1,5 +1,9 @@
 package com.github.qlefevre.sp2pp.settings;
 
+/**
+ * Définition d'un attribut personnalisé, nécessaire pour l'afficher en colonne dans Portfolio Performance. Non utilisé à ce
+ * jour (voir D4 dans SPECS.md).
+ */
 public class AttributeType {
     private String id;
     private String name;

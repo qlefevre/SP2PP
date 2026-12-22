@@ -6,7 +6,11 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
+/**
+ * Titre (balise security) : un produit structuré, identifié par son ISIN.
+ */
 public class Security implements InvestmentVehicle {
+    /** Identifiant de référence dans le XML (ISIN), écrit en attribut et non en balise. */
     private String id;
     private String name;
     private String currencyCode;
@@ -28,7 +32,8 @@ public class Security implements InvestmentVehicle {
         this.attributes.put("strike date", strikeDate);
         this.isRetired = false;
         this.prices = new ArrayList<>();
-        this.prices.add(new Price("2026-02-22", "100000000000"));
+        // Cours au nominal (1 000 €, x 10^8) à la date de constatation initiale
+        this.prices.add(new Price(strikeDate, "100000000000"));
         this.uuid = UUID.randomUUID().toString();
     }
 
