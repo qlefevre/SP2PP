@@ -25,6 +25,7 @@ import com.github.qlefevre.sp2pp.model.Client;
 import com.github.qlefevre.sp2pp.model.Portfolio;
 import com.github.qlefevre.sp2pp.model.PortfolioTransaction;
 import com.github.qlefevre.sp2pp.model.Security;
+import com.github.qlefevre.sp2pp.model.Taxonomy;
 import com.github.qlefevre.sp2pp.model.Watchlist;
 import com.github.qlefevre.sp2pp.settings.AttributeTypes;
 import com.github.qlefevre.sp2pp.settings.Bookmarks;
@@ -99,6 +100,8 @@ public class SP2PP {
                     .getConfigurations().getConfig().get(0).getUuid();
             RiskTaxonomies.addAll(client, workbook.getSheetAt(SHEET_PRODUCTS), holdings, allPortfoliosFilter,
                     LocalDate.now());
+            // La configuration de l'affichage des colonnes du tableau des produits structurés est indépendante des portefeuilles
+            addSecuritiesTableConfiguration(client);
 
             XmlGenerator.generateXml(client, output);
             System.out.println("Fichier XML créé : " + output);
@@ -344,6 +347,47 @@ public class SP2PP {
         settings.setConfigurationSets(configSets);
 
         return settings;
+    }
+
+    /**
+     * Ajoute la configuration de l'affichage des colonnes du tableau des produits structurés.
+     * @param client
+     */
+    private static void addSecuritiesTableConfiguration(Client client) {
+        Map<String, String> taxonomyIds = client.getTaxonomies().stream()
+                .collect(Collectors.toMap(Taxonomy::getName, Taxonomy::getId));
+        String bouquetId = requiredTaxonomyId(taxonomyIds, "Bouquet");
+        String yieldId = requiredTaxonomyId(taxonomyIds, "Rendement annuel brut");
+        String indexId = requiredTaxonomyId(taxonomyIds, "Indice");
+        String guarantorId = requiredTaxonomyId(taxonomyIds, "Garant");
+        String data = "{\"items\":[{\"id\":\"1\",\"width\":141},{\"id\":\"0\",\"width\":187},"
+                + "{\"id\":\"" + bouquetId + "\",\"label\":\"Bouquet\",\"option\":\"1\",\"width\":120},"
+                + "{\"id\":\"" + yieldId + "\",\"label\":\"Rendement\",\"option\":\"1\",\"width\":166},"
+                + "{\"id\":\"" + indexId + "\",\"label\":\"Indice\",\"option\":\"1\",\"width\":120},"
+                + "{\"id\":\"" + guarantorId + "\",\"label\":\"Garant\",\"option\":\"1\",\"width\":156}]}";
+
+        ConfigEntry entry = new ConfigEntry();
+        entry.setString("name.abuchen.portfolio.ui.views.SecuritiesTable");
+        ConfigSet configSet = new ConfigSet();
+        Configurations configurations = new Configurations();
+        configurations.getConfig().add(new Config(UUID.randomUUID().toString(), "Standard", data));
+        configSet.setConfigurations(configurations);
+        entry.setConfigSet(configSet);
+        client.getSettings().getConfigurationSets().getEntry().add(entry);
+    }
+
+    /**
+     * Renvoie l'identifiant de la taxonomie nommée, ou lève une exception si elle est absente.
+     * @param taxonomyIds
+     * @param name
+     * @return
+     */
+    private static String requiredTaxonomyId(Map<String, String> taxonomyIds, String name) {
+        String id = taxonomyIds.get(name);
+        if (id == null) {
+            throw new IllegalStateException("Taxonomie manquante pour la colonne SecuritiesTable : " + name);
+        }
+        return id;
     }
 
     /** Achat ou vente lu dans l'Excel, en attente d'enregistrement (voir {@link #recordTrades(List)}). */
