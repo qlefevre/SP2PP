@@ -328,6 +328,19 @@ public class SP2PP {
         entry.setConfigSet(configSet);
 
         configSets.getEntry().add(entry);
+
+        // Ajout des périodes de reporting pour les graphiques et les statistiques (L1Y0 = 1 an, L2Y0 = 2 ans, etc.)
+        ConfigEntry reportingPeriodsEntry = new ConfigEntry();
+        reportingPeriodsEntry.setString("reporting-periods");
+        ConfigSet reportingPeriodsSet = new ConfigSet();
+        Configurations reportingPeriods = new Configurations();
+        for (String period : new String[] { "L1Y0", "L2Y0", "L3Y0", "L5Y0", "L10Y0", "L15Y0", "L20Y0"}) {
+            reportingPeriods.getConfig().add(new Config("", "", period));
+        }
+        reportingPeriodsSet.setConfigurations(reportingPeriods);
+        reportingPeriodsEntry.setConfigSet(reportingPeriodsSet);
+        configSets.getEntry().add(reportingPeriodsEntry);
+
         settings.setConfigurationSets(configSets);
 
         return settings;
