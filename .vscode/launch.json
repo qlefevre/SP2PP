@@ -9,9 +9,8 @@
             "name": "SP2PP modèle anonymise",
             "request": "launch",
             "mainClass": "com.github.qlefevre.sp2pp.SP2PP",
-            "projectName": "SP2PP",
             "args": [
-                "./data/modele-anonymise.xlsx",
+                "${workspaceFolder}/data/modele-anonymise.xlsx"
             ]
         },
         {
@@ -19,9 +18,8 @@
             "name": "SP2PP perso",
             "request": "launch",
             "mainClass": "com.github.qlefevre.sp2pp.SP2PP",
-            "projectName": "SP2PP",
             "args": [
-                "./data/perso.xlsx",
+                "${workspaceFolder}/data/perso.xlsx"
             ]
         }
     ]
