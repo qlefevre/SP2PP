@@ -6,18 +6,22 @@
     "configurations": [
         {
             "type": "java",
-            "name": "Current File",
-            "request": "launch",
-            "mainClass": "${file}"
-        },
-        {
-            "type": "java",
-            "name": "SP2PP",
+            "name": "SP2PP modèle anonymise",
             "request": "launch",
             "mainClass": "com.github.qlefevre.sp2pp.SP2PP",
             "projectName": "SP2PP",
             "args": [
-                "Produits_structurés_Quentin.xlsx"
+                "./data/modele-anonymise.xlsx",
+            ]
+        },
+        {
+            "type": "java",
+            "name": "SP2PP perso",
+            "request": "launch",
+            "mainClass": "com.github.qlefevre.sp2pp.SP2PP",
+            "projectName": "SP2PP",
+            "args": [
+                "./data/perso.xlsx",
             ]
         }
     ]
