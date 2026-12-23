@@ -320,7 +320,7 @@ public class SP2PP {
         Configurations configurations = new Configurations();
         Config portfolioConfig = new Config();
         portfolioConfig.setUuid(UUID.randomUUID().toString());
-        portfolioConfig.setName(String.join(", ", portfoliosMap.keySet()));
+        portfolioConfig.setName("Tous");
         portfolioConfig.setData(portfoliosMap.values().stream().map(Portfolio::getUuid).map(Object::toString)
                 .collect(Collectors.joining(",")));
         configurations.getConfig().add(portfolioConfig);
